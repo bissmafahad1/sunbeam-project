@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Playground 🧮 — Bite-Size Math Minigames</title>
+<meta name="description" content="A cute, pastel-colored math playground with quick multiple-choice minigames for secondary-level students.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- decorative floating doodles, purely visual -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="doodle d1">✦</span>
+    <span class="doodle d2">☆</span>
+    <span class="doodle d3">➗</span>
+    <span class="doodle d4">✧</span>
+    <span class="doodle d5">✚</span>
+    <span class="doodle d6">◆</span>
+    <span class="doodle d7">✎</span>
+    <span class="doodle d8">✦</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">secondary school · mental math</p>
+    <h1>Math Playground <span class="wiggle">🧮</span></h1>
+    <svg class="squiggle" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q 20 0, 40 10 T 80 10 T 120 10 T 160 10 T 200 10 T 240 10 T 280 10 T 320 10" />
+    </svg>
+    <p class="subtitle">Pick an answer for each card and see it light up right away — no calculators, no stress, just quick brain snacks. 🍬</p>
+  </header>
+
+  <main class="quiz-grid">
+
+    <!-- Q1 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">🧩 Equations</span>
+      <fieldset class="options-grid">
+        <legend>Q1 · Solve for x: 2x + 3 = 11</legend>
+
+        <input type="radio" name="q1" id="q1a" class="quiz-radio wrong">
+        <label for="q1a">x = 3</label>
+
+        <input type="radio" name="q1" id="q1b" class="quiz-radio correct">
+        <label for="q1b">x = 4</label>
+
+        <input type="radio" name="q1" id="q1c" class="quiz-radio wrong">
+        <label for="q1c">x = 5</label>
+
+        <input type="radio" name="q1" id="q1d" class="quiz-radio wrong">
+        <label for="q1d">x = 7</label>
+
+        <div class="feedback fb-correct">🎉 Yes! 2(4) + 3 = 11</div>
+        <div class="feedback fb-wrong">🌱 Not quite — try another option!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q2 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">💯 Percentages</span>
+      <fieldset class="options-grid">
+        <legend>Q2 · What is 20% of 50?</legend>
+
+        <input type="radio" name="q2" id="q2a" class="quiz-radio wrong">
+        <label for="q2a">5</label>
+
+        <input type="radio" name="q2" id="q2b" class="quiz-radio correct">
+        <label for="q2b">10</label>
+
+        <input type="radio" name="q2" id="q2c" class="quiz-radio wrong">
+        <label for="q2c">15</label>
+
+        <input type="radio" name="q2" id="q2d" class="quiz-radio wrong">
+        <label for="q2d">20</label>
+
+        <div class="feedback fb-correct">🎉 Correct! 20% = 0.2 × 50 = 10</div>
+        <div class="feedback fb-wrong">🌱 Close, but not it — give it another shot!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q3 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">📐 Geometry</span>
+      <fieldset class="options-grid">
+        <legend>Q3 · Area of a 6 × 4 rectangle</legend>
+
+        <input type="radio" name="q3" id="q3a" class="quiz-radio wrong">
+        <label for="q3a">20</label>
+
+        <input type="radio" name="q3" id="q3b" class="quiz-radio correct">
+        <label for="q3b">24</label>
+
+        <input type="radio" name="q3" id="q3c" class="quiz-radio wrong">
+        <label for="q3c">10</label>
+
+        <input type="radio" name="q3" id="q3d" class="quiz-radio wrong">
+        <label for="q3d">28</label>
+
+        <div class="feedback fb-correct">🎉 Yes! Area = length × width = 24</div>
+        <div class="feedback fb-wrong">🌱 Not this one — remember: length × width!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q4 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">⚡ Exponents</span>
+      <fieldset class="options-grid">
+        <legend>Q4 · What is 3²?</legend>
+
+        <input type="radio" name="q4" id="q4a" class="quiz-radio wrong">
+        <label for="q4a">6</label>
+
+        <input type="radio" name="q4" id="q4b" class="quiz-radio correct">
+        <label for="q4b">9</label>
+
+        <input type="radio" name="q4" id="q4c" class="quiz-radio wrong">
+        <label for="q4c">12</label>
+
+        <input type="radio" name="q4" id="q4d" class="quiz-radio wrong">
+        <label for="q4d">5</label>
+
+        <div class="feedback fb-correct">🎉 Correct! 3 × 3 = 9</div>
+        <div class="feedback fb-wrong">🌱 Nope — 3² means 3 × 3, try again!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q5 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">🍰 Fractions</span>
+      <fieldset class="options-grid">
+        <legend>Q5 · ½ + ¼ = ?</legend>
+
+        <input type="radio" name="q5" id="q5a" class="quiz-radio wrong">
+        <label for="q5a">¼</label>
+
+        <input type="radio" name="q5" id="q5b" class="quiz-radio wrong">
+        <label for="q5b">2/4</label>
+
+        <input type="radio" name="q5" id="q5c" class="quiz-radio correct">
+        <label for="q5c">¾</label>
+
+        <input type="radio" name="q5" id="q5d" class="quiz-radio wrong">
+        <label for="q5d">1</label>
+
+        <div class="feedback fb-correct">🎉 Yes! 2/4 + 1/4 = 3/4</div>
+        <div class="feedback fb-wrong">🌱 Almost — find a common denominator first!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q6 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">⚖️ Ratios</span>
+      <fieldset class="options-grid">
+        <legend>Q6 · Simplify the ratio 8 : 12</legend>
+
+        <input type="radio" name="q6" id="q6a" class="quiz-radio wrong">
+        <label for="q6a">4 : 6</label>
+
+        <input type="radio" name="q6" id="q6b" class="quiz-radio correct">
+        <label for="q6b">2 : 3</label>
+
+        <input type="radio" name="q6" id="q6c" class="quiz-radio wrong">
+        <label for="q6c">1 : 2</label>
+
+        <input type="radio" name="q6" id="q6d" class="quiz-radio wrong">
+        <label for="q6d">3 : 4</label>
+
+        <div class="feedback fb-correct">🎉 Correct! Divide both sides by 4</div>
+        <div class="feedback fb-wrong">🌱 Keep simplifying — divide both numbers by the same factor!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q7 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">✏️ Algebra</span>
+      <fieldset class="options-grid">
+        <legend>Q7 · Simplify: 3x + 2x</legend>
+
+        <input type="radio" name="q7" id="q7a" class="quiz-radio wrong">
+        <label for="q7a">6x</label>
+
+        <input type="radio" name="q7" id="q7b" class="quiz-radio correct">
+        <label for="q7b">5x</label>
+
+        <input type="radio" name="q7" id="q7c" class="quiz-radio wrong">
+        <label for="q7c">x</label>
+
+        <input type="radio" name="q7" id="q7d" class="quiz-radio wrong">
+        <label for="q7d">5x²</label>
+
+        <div class="feedback fb-correct">🎉 Yes! Just add the coefficients: 3 + 2 = 5</div>
+        <div class="feedback fb-wrong">🌱 Not quite — only add the numbers in front of x!</div>
+      </fieldset>
+    </section>
+
+    <!-- Q8 -->
+    <section class="quiz-card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="topic-badge">📏 Angles</span>
+      <fieldset class="options-grid">
+        <legend>Q8 · Sum of interior angles in a triangle</legend>
+
+        <input type="radio" name="q8" id="q8a" class="quiz-radio wrong">
+        <label for="q8a">90°</label>
+
+        <input type="radio" name="q8" id="q8b" class="quiz-radio correct">
+        <label for="q8b">180°</label>
+
+        <input type="radio" name="q8" id="q8c" class="quiz-radio wrong">
+        <label for="q8c">270°</label>
+
+        <input type="radio" name="q8" id="q8d" class="quiz-radio wrong">
+        <label for="q8d">360°</label>
+
+        <div class="feedback fb-correct">🎉 Correct! Every triangle's angles add to 180°</div>
+        <div class="feedback fb-wrong">🌱 Not this one — think of a triangle's three corners!</div>
+      </fieldset>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with 💜, pastel crayons, and a little bit of algebra.</p>
+  </footer>
+
+</body>
+</html>

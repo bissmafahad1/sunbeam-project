@@ -1,0 +1,380 @@
+/* =========================================================
+   Math Playground — pastel indie stylesheet
+   Works with index.html. Pure HTML + CSS, no JavaScript.
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f6f1fb;
+  --bg-2: #fdf6ff;
+  --lavender: #e4d9f7;
+  --lavender-dark: #b9a6e0;
+  --mint: #c8f4e0;
+  --mint-dark: #56c290;
+  --peach: #ffe1c8;
+  --pink: #ffd1dc;
+  --pink-dark: #ef8fb0;
+  --yellow: #fff2b2;
+  --sky: #cfeaff;
+
+  --text: #4b3f72;
+  --text-soft: #8577a8;
+  --card-bg: #fffdf9;
+
+  --font-display: "Baloo 2", "Segoe UI Rounded", "Comic Sans MS", sans-serif;
+  --font-body: "Quicksand", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --radius-lg: 26px;
+  --radius-sm: 14px;
+  --shadow-card: 0 10px 24px rgba(122, 108, 158, 0.16);
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 20%, var(--sky) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, var(--pink) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, var(--mint) 0%, transparent 45%),
+    var(--bg);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0; /* fixes Firefox's default fieldset min-width bug */
+}
+
+legend {
+  padding: 0;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ---------- Decorative floating doodles ---------- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.doodle {
+  position: absolute;
+  font-size: 1.6rem;
+  color: var(--lavender-dark);
+  opacity: 0.35;
+  animation: float 9s ease-in-out infinite;
+}
+
+.d1 { top: 8%;  left: 6%;  animation-delay: 0s;   color: var(--pink-dark); }
+.d2 { top: 18%; left: 88%; animation-delay: 1.2s; color: var(--mint-dark); }
+.d3 { top: 40%; left: 3%;  animation-delay: 2.4s; font-size: 1.9rem; }
+.d4 { top: 65%; left: 92%; animation-delay: 0.6s; color: var(--pink-dark); }
+.d5 { top: 82%; left: 10%; animation-delay: 1.8s; color: var(--mint-dark); }
+.d6 { top: 5%;  left: 45%; animation-delay: 3s;   font-size: 1.2rem; }
+.d7 { top: 90%; left: 55%; animation-delay: 0.9s; font-size: 1.4rem; }
+.d8 { top: 50%; left: 96%; animation-delay: 2s;   font-size: 1.2rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(8deg); }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 3.5rem) 1.5rem 1.5rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--pink-dark);
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 0.4rem;
+}
+
+.wiggle {
+  display: inline-block;
+  animation: wiggle 4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(8deg); }
+}
+
+.squiggle {
+  width: min(220px, 60%);
+  height: 16px;
+  margin: 0.6rem auto 1rem;
+  display: block;
+}
+
+.squiggle path {
+  fill: none;
+  stroke: var(--mint-dark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: var(--text-soft);
+  line-height: 1.5;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+/* ---------- Quiz grid ---------- */
+.quiz-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 1rem auto 2rem;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem 1.75rem;
+}
+
+/* ---------- Quiz card ("sticky note") ---------- */
+.quiz-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.4rem 1.4rem;
+  box-shadow: var(--shadow-card);
+  border: 2px dashed var(--lavender);
+  transform: rotate(var(--tilt, -1deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quiz-card:hover,
+.quiz-card:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 16px 30px rgba(122, 108, 158, 0.22);
+}
+
+.quiz-card:nth-child(2n)  { --tilt: 1.2deg; }
+.quiz-card:nth-child(3n)  { --tilt: -0.8deg; }
+.quiz-card:nth-child(4n)  { --tilt: 1deg; }
+.quiz-card:nth-child(5n)  { --tilt: -1.4deg; }
+
+/* washi-tape corner decoration */
+.tape {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  width: 56px;
+  height: 24px;
+  background: var(--yellow);
+  opacity: 0.9;
+  border-radius: 3px;
+  transform: rotate(-6deg);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.08);
+}
+
+.quiz-card:nth-child(3n) .tape { background: var(--sky); transform: rotate(4deg); left: auto; right: 26px; }
+.quiz-card:nth-child(4n) .tape { background: var(--pink); transform: rotate(-3deg); }
+
+.topic-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--lavender);
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.options-grid legend {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 0.9rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.7rem;
+}
+
+/* ---------- Custom radio "buttons" ---------- */
+.quiz-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.options-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 2.6em;
+  padding: 0.5em 0.6em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 2px dashed var(--lavender);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.options-grid label:hover {
+  background: var(--lavender);
+  transform: translateY(-2px);
+}
+
+.options-grid label:active {
+  transform: translateY(0);
+}
+
+/* visible keyboard focus, works cross-browser */
+.quiz-radio:focus-visible + label {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* fallback for browsers without :focus-visible support */
+.quiz-radio:focus + label {
+  outline: 3px solid var(--lavender-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- Answer reveal logic (pure CSS) ---------- */
+.quiz-radio.correct:checked + label {
+  background: var(--mint);
+  border-style: solid;
+  border-color: var(--mint-dark);
+  color: #245c42;
+}
+
+.quiz-radio.wrong:checked + label {
+  background: var(--pink);
+  border-style: solid;
+  border-color: var(--pink-dark);
+  color: #7a2c46;
+}
+
+.feedback {
+  display: none;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.3rem;
+  padding: 0.6em 0.8em;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.fb-correct {
+  background: var(--mint);
+  color: #245c42;
+}
+
+.fb-wrong {
+  background: var(--pink);
+  color: #7a2c46;
+}
+
+.quiz-radio.correct:checked ~ .fb-correct {
+  display: flex;
+}
+
+.quiz-radio.wrong:checked ~ .fb-wrong {
+  display: flex;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 480px) {
+  .options-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quiz-card {
+    padding: 1.3rem 1.1rem 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Accessibility: respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .doodle,
+  .wiggle {
+    animation: none;
+  }
+
+  .quiz-card,
+  .options-grid label {
+    transition: none;
+  }
+}
